@@ -1,0 +1,28 @@
+# Default configuration for MuJoCo interactive simulation
+
+# Window settings
+window:
+  width: 1200
+  height: 900
+  title: "MuJoCo Interactive Simulation"
+  vsync: true
+
+# Visualization settings
+visualization:
+  max_geom: 2000
+  font_scale: 150   # Options: 50, 100, 150, 200
+  show_contacts: false
+  show_joints: false
+
+# Simulation settings
+simulation:
+  target_fps: 60
+  real_time_factor: 1.0
+
+# Camera settings
+camera:
+  type: "free"       # "free" or "tracking"
+  distance: 4.0
+  azimuth: 90.0
+  elevation: -20.0
+  lookat: [0.0, 0.0, 0.75]

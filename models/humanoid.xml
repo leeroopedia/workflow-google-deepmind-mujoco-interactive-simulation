@@ -1,0 +1,65 @@
+<!-- Simple humanoid-like model for demonstration purposes -->
+<mujoco model="demo_humanoid">
+  <option timestep="0.002" integrator="RK4"/>
+
+  <worldbody>
+    <light diffuse="0.8 0.8 0.8" pos="0 0 3" dir="0 0 -1"/>
+    <geom type="plane" size="5 5 0.1" rgba="0.8 0.9 0.8 1"/>
+
+    <body name="torso" pos="0 0 1.4">
+      <joint type="free"/>
+      <geom type="capsule" size="0.07" fromto="0 0 0 0 0 0.3" rgba="0.2 0.6 0.8 1"/>
+
+      <!-- Head -->
+      <body name="head" pos="0 0 0.4">
+        <geom type="sphere" size="0.1" rgba="0.9 0.7 0.6 1"/>
+      </body>
+
+      <!-- Right arm -->
+      <body name="right_upper_arm" pos="0.15 0 0.25">
+        <joint name="right_shoulder" type="ball"/>
+        <geom type="capsule" size="0.04" fromto="0 0 0 0.25 0 0" rgba="0.2 0.6 0.8 1"/>
+        <body name="right_lower_arm" pos="0.3 0 0">
+          <joint name="right_elbow" type="hinge" axis="0 1 0" range="0 150"/>
+          <geom type="capsule" size="0.03" fromto="0 0 0 0.2 0 0" rgba="0.2 0.6 0.8 1"/>
+        </body>
+      </body>
+
+      <!-- Left arm -->
+      <body name="left_upper_arm" pos="-0.15 0 0.25">
+        <joint name="left_shoulder" type="ball"/>
+        <geom type="capsule" size="0.04" fromto="0 0 0 -0.25 0 0" rgba="0.2 0.6 0.8 1"/>
+        <body name="left_lower_arm" pos="-0.3 0 0">
+          <joint name="left_elbow" type="hinge" axis="0 1 0" range="0 150"/>
+          <geom type="capsule" size="0.03" fromto="0 0 0 -0.2 0 0" rgba="0.2 0.6 0.8 1"/>
+        </body>
+      </body>
+
+      <!-- Right leg -->
+      <body name="right_thigh" pos="0.08 0 -0.05">
+        <joint name="right_hip" type="ball"/>
+        <geom type="capsule" size="0.05" fromto="0 0 0 0 0 -0.4" rgba="0.2 0.4 0.7 1"/>
+        <body name="right_shin" pos="0 0 -0.45">
+          <joint name="right_knee" type="hinge" axis="0 1 0" range="0 150"/>
+          <geom type="capsule" size="0.04" fromto="0 0 0 0 0 -0.35" rgba="0.2 0.4 0.7 1"/>
+          <body name="right_foot" pos="0 0 -0.4">
+            <geom type="box" size="0.07 0.03 0.02" rgba="0.3 0.3 0.3 1"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- Left leg -->
+      <body name="left_thigh" pos="-0.08 0 -0.05">
+        <joint name="left_hip" type="ball"/>
+        <geom type="capsule" size="0.05" fromto="0 0 0 0 0 -0.4" rgba="0.2 0.4 0.7 1"/>
+        <body name="left_shin" pos="0 0 -0.45">
+          <joint name="left_knee" type="hinge" axis="0 1 0" range="0 150"/>
+          <geom type="capsule" size="0.04" fromto="0 0 0 0 0 -0.35" rgba="0.2 0.4 0.7 1"/>
+          <body name="left_foot" pos="0 0 -0.4">
+            <geom type="box" size="0.07 0.03 0.02" rgba="0.3 0.3 0.3 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>
